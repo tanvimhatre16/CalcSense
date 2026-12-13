@@ -237,6 +237,10 @@ app.post('/api/reteach', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`CalcSense backend running on http://localhost:${PORT} (model: ${MODEL})`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`CalcSense backend running on http://localhost:${PORT} (model: ${MODEL})`);
+  });
+}
+
+export default app;
